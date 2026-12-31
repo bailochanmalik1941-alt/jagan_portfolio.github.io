@@ -101,6 +101,16 @@ const projects = [
         link: "#",
 
         linkText: "View project ↗"
+    },
+    {
+    title: "Python Calculator",
+    category: "PYTHON / PROGRAMMING",
+    description: "A calculator application built using Python.",
+    symbol: "＋",
+    color: "linear-gradient(135deg,#d4f05a,#ff704d)",
+    symbolColor: "#17211f",
+    link: "https://github.com/yourusername/calculator",
+    linkText: "View on GitHub ↗"
     }
 
 ];
