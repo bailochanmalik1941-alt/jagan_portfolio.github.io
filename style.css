@@ -1038,3 +1038,60 @@ h2 em {
     }
 
 }
+.brand-logo {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    display: block;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+}
+
+/* Logo hover effect */
+.brand-logo:hover {
+    transform: scale(1.1);
+}
+
+/* Logo container */
+.brand strong {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+.brand-logo {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    display: block;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+}
+
+/* Logo hover effect */
+.brand-logo:hover {
+    transform: scale(1.1);
+}
+
+/* Logo container */
+.brand strong {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+.brand-logo {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    border-radius: 50%;
+    padding: 3px;
+    background: #ffffff;
+    border: 2px solid #829c36;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    transition: all 0.3s ease;
+}
+
+.brand-logo:hover {
+    transform: rotate(-5deg) scale(1.08);
+}
