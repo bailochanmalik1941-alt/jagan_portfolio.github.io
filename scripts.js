@@ -3,7 +3,7 @@
    PORTFOLIO CONFIGURATION
 ================================= */
 
-// Change this to your actual email.
+// Replace with your actual email address.
 const portfolioEmail = "your.email@example.com";
 
 
@@ -48,7 +48,6 @@ const projects = [
 
     {
         title: "Tic-Tac-Toe",
-
         category: "JAVASCRIPT / GAME",
 
         description:
@@ -67,7 +66,6 @@ const projects = [
 
     {
         title: "Snake Game",
-
         category: "JAVASCRIPT / GAME",
 
         description:
@@ -86,7 +84,6 @@ const projects = [
 
     {
         title: "Creative Design",
-
         category: "GRAPHIC DESIGN",
 
         description:
@@ -102,302 +99,457 @@ const projects = [
 
         linkText: "View project ↗"
     },
+
     {
-    title: "Python Calculator",
-    category: "PYTHON / PROGRAMMING",
-    description: "A calculator application built using Python.",
-    symbol: "＋",
-    color: "linear-gradient(135deg,#d4f05a,#ff704d)",
-    symbolColor: "#17211f",
-    link: "https://github.com/yourusername/calculator",
-    linkText: "View on GitHub ↗"
+        title: "Python Calculator",
+        category: "PYTHON / PROGRAMMING",
+
+        description:
+            "A calculator application built using Python.",
+
+        symbol: "＋",
+
+        color: "linear-gradient(135deg,#d4f05a,#ff704d)",
+
+        symbolColor: "#17211f",
+
+        link: "https://github.com/yourusername/calculator",
+
+        linkText: "View on GitHub ↗"
     }
 
 ];
 
 
 /* =================================
-   DISPLAY SKILLS
+   WEBSITE INITIALIZATION
 ================================= */
 
-const skillsGrid = document.querySelector("#skillsGrid");
+document.addEventListener("DOMContentLoaded", function () {
 
-skillsGrid.innerHTML = skills.map(skill => `
+    // HTML elements
 
-    <article class="skill-card">
+    const skillsGrid = document.getElementById("skillsGrid");
 
-        <span class="skill-no">
-            ${skill.number}
-        </span>
+    const stage = document.getElementById("projectStage");
 
-        <h3>${skill.name}</h3>
+    const dots = document.getElementById("sliderDots");
 
-        <p>${skill.detail}</p>
+    const counter = document.getElementById("slideCounter");
 
-    </article>
+    const projectList = document.getElementById("projectList");
 
-`).join("");
+    const previousButton = document.querySelector(".slider-arrow.prev");
 
+    const nextButton = document.querySelector(".slider-arrow.next");
 
-/* =================================
-   3D PROJECT SLIDER
-================================= */
+    const menuButton = document.querySelector(".menu-toggle");
 
-let current = 0;
+    const nav = document.querySelector(".nav-links");
 
-const stage = document.querySelector("#projectStage");
+    const emailLink = document.getElementById("emailLink");
 
-const dots = document.querySelector("#sliderDots");
+    const emailText = document.getElementById("emailText");
 
-const counter = document.querySelector("#slideCounter");
-
-const projectList = document.querySelector("#projectList");
+    const year = document.getElementById("year");
 
 
-function renderProjects() {
+    // Check required elements
 
-    stage.innerHTML = projects.map((project, index) => {
+    if (!skillsGrid || !stage || !dots || !counter || !projectList) {
 
-        let position;
+        console.error("Required portfolio HTML elements are missing.");
 
-        if (index === current) {
+        return;
 
-            position = "active";
+    }
 
-        } else if (
-            index === (current - 1 + projects.length) % projects.length
-        ) {
 
-            position = "left";
+    /* =================================
+       DISPLAY SKILLS
+    ================================= */
 
-        } else if (
-            index === (current + 1) % projects.length
-        ) {
+    function renderSkills() {
 
-            position = "right";
+        skillsGrid.innerHTML = skills.map(skill => {
 
-        } else {
+            return `
 
-            position = "hidden";
+                <article class="skill-card">
 
-        }
-
-        return `
-
-            <article class="project-card ${position}">
-
-                <div class="project-visual"
-                    style="background:${project.color};
-                    color:${project.symbolColor}">
-
-                    <span class="project-symbol">
-                        ${project.symbol}
+                    <span class="skill-no">
+                        ${skill.number}
                     </span>
 
+                    <h3>
+                        ${skill.name}
+                    </h3>
+
+                    <p>
+                        ${skill.detail}
+                    </p>
+
+                </article>
+
+            `;
+
+        }).join("");
+
+    }
+
+
+    /* =================================
+       PROJECT SLIDER
+    ================================= */
+
+    let current = 0;
+
+
+    function renderProjects() {
+
+        // Display project cards
+
+        stage.innerHTML = projects.map((project, index) => {
+
+            let position = "hidden";
+
+
+            if (index === current) {
+
+                position = "active";
+
+            }
+
+            else if (
+                index === (current - 1 + projects.length) % projects.length
+            ) {
+
+                position = "left";
+
+            }
+
+            else if (
+                index === (current + 1) % projects.length
+            ) {
+
+                position = "right";
+
+            }
+
+
+            return `
+
+                <article class="project-card ${position}">
+
+                    <div class="project-visual"
+
+                        style="
+                            background: ${project.color};
+                            color: ${project.symbolColor};
+                        ">
+
+                        <span class="project-symbol">
+                            ${project.symbol}
+                        </span>
+
+                    </div>
+
+
+                    <div class="project-info">
+
+                        <small>
+                            ${project.category}
+                        </small>
+
+                        <h3>
+                            ${project.title}
+                        </h3>
+
+                        <p>
+                            ${project.description}
+                        </p>
+
+                        <a class="project-link"
+
+                            href="${project.link}"
+
+                            ${project.link !== "#" ?
+                                'target="_blank" rel="noopener noreferrer"' : ""}>
+
+                            ${project.linkText}
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+            `;
+
+        }).join("");
+
+
+        // Display slider dots
+
+        dots.innerHTML = projects.map((project, index) => {
+
+            return `
+
+                <button
+
+                    type="button"
+
+                    class="${index === current ? "active" : ""}"
+
+                    data-index="${index}"
+
+                    aria-label="Show ${project.title}"
+
+                    aria-current="${index === current ? "true" : "false"}">
+
+                </button>
+
+            `;
+
+        }).join("");
+
+
+        // Update project counter
+
+        counter.textContent =
+
+            `${String(current + 1).padStart(2, "0")} / ${String(projects.length).padStart(2, "0")}`;
+
+
+        // Display project list
+
+        projectList.innerHTML = projects.map((project, index) => {
+
+            return `
+
+                <div class="project-list-item"
+
+                    data-index="${index}"
+
+                    tabindex="0"
+
+                    role="button"
+
+                    aria-label="Show ${project.title}">
+
+                    <span>
+                        ${String(index + 1).padStart(2, "0")}
+                    </span>
+
+                    <span>
+                        ${project.title}
+                    </span>
+
+                    <span>↗</span>
+
                 </div>
 
-                <div class="project-info">
+            `;
 
-                    <small>${project.category}</small>
+        }).join("");
 
-                    <h3>${project.title}</h3>
-
-                    <p>${project.description}</p>
-
-                    <a class="project-link"
-                        href="${project.link}"
-                        target="_blank"
-                        rel="noopener">
-
-                        ${project.linkText}
-
-                    </a>
-
-                </div>
-
-            </article>
-
-        `;
-
-    }).join("");
+    }
 
 
-    // Slider indicators
+    /* =================================
+       SLIDER NAVIGATION
+    ================================= */
 
-    dots.innerHTML = projects.map((_, index) => `
+    function moveSlide(direction) {
 
-        <button
-            class="${index === current ? "active" : ""}"
-            aria-label="Show project ${index + 1}"
-            data-index="${index}">
+        current =
 
-        </button>
-
-    `).join("");
-
-
-    // Project counter
-
-    counter.textContent =
-
-        `${String(current + 1).padStart(2, "0")}
-        /
-        ${String(projects.length).padStart(2, "0")}`;
-
-
-    // Project list
-
-    projectList.innerHTML = projects.map((project, index) => `
-
-        <div class="project-list-item">
-
-            <span>0${index + 1}</span>
-
-            ${project.title}
-
-            <span>↗</span>
-
-        </div>
-
-    `).join("");
-
-}
-
-
-/* =================================
-   SLIDER NAVIGATION
-================================= */
-
-function moveSlide(direction) {
-
-    current =
-        (current + direction + projects.length) % projects.length;
-
-    renderProjects();
-
-}
-
-
-// Previous button
-
-document.querySelector(".prev").addEventListener("click", () => {
-
-    moveSlide(-1);
-
-});
-
-
-// Next button
-
-document.querySelector(".next").addEventListener("click", () => {
-
-    moveSlide(1);
-
-});
-
-
-// Dot navigation
-
-dots.addEventListener("click", event => {
-
-    const button = event.target.closest("button[data-index]");
-
-    if (button) {
-
-        current = Number(button.dataset.index);
+            (current + direction + projects.length) % projects.length;
 
         renderProjects();
 
     }
 
-});
 
+    // Previous button
 
-/* =================================
-   MOBILE TOUCH SLIDER
-================================= */
+    if (previousButton) {
 
-let touchStartX = 0;
+        previousButton.addEventListener("click", function () {
 
-stage.addEventListener("touchstart", event => {
+            moveSlide(-1);
 
-    touchStartX = event.changedTouches[0].screenX;
-
-}, { passive: true });
-
-
-stage.addEventListener("touchend", event => {
-
-    const distance =
-        event.changedTouches[0].screenX - touchStartX;
-
-    if (Math.abs(distance) > 45) {
-
-        moveSlide(distance < 0 ? 1 : -1);
+        });
 
     }
 
-}, { passive: true });
+
+    // Next button
+
+    if (nextButton) {
+
+        nextButton.addEventListener("click", function () {
+
+            moveSlide(1);
+
+        });
+
+    }
 
 
-/* =================================
-   MOBILE NAVIGATION
-================================= */
+    // Dot navigation
 
-const menuButton = document.querySelector(".menu-toggle");
+    dots.addEventListener("click", function (event) {
 
-const nav = document.querySelector(".nav-links");
+        const button = event.target.closest("button[data-index]");
 
+        if (!button) return;
 
-menuButton.addEventListener("click", () => {
+        current = Number(button.dataset.index);
 
-    const isOpen = nav.classList.toggle("open");
-
-    menuButton.setAttribute(
-        "aria-expanded",
-        String(isOpen)
-    );
-
-});
-
-
-nav.querySelectorAll("a").forEach(link => {
-
-    link.addEventListener("click", () => {
-
-        nav.classList.remove("open");
-
-        menuButton.setAttribute("aria-expanded", "false");
+        renderProjects();
 
     });
 
+
+    // Project list navigation
+
+    projectList.addEventListener("click", function (event) {
+
+        const item = event.target.closest(".project-list-item");
+
+        if (!item) return;
+
+        current = Number(item.dataset.index);
+
+        renderProjects();
+
+    });
+
+
+    // Keyboard navigation for project list
+
+    projectList.addEventListener("keydown", function (event) {
+
+        if (event.key !== "Enter" && event.key !== " ") return;
+
+        const item = event.target.closest(".project-list-item");
+
+        if (!item) return;
+
+        event.preventDefault();
+
+        current = Number(item.dataset.index);
+
+        renderProjects();
+
+    });
+
+
+    /* =================================
+       MOBILE TOUCH SLIDER
+    ================================= */
+
+    let touchStartX = 0;
+
+
+    stage.addEventListener("touchstart", function (event) {
+
+        touchStartX = event.changedTouches[0].screenX;
+
+    }, { passive: true });
+
+
+    stage.addEventListener("touchend", function (event) {
+
+        const touchEndX = event.changedTouches[0].screenX;
+
+        const distance = touchEndX - touchStartX;
+
+
+        if (Math.abs(distance) > 45) {
+
+            moveSlide(distance < 0 ? 1 : -1);
+
+        }
+
+    }, { passive: true });
+
+
+    /* =================================
+       MOBILE NAVIGATION
+    ================================= */
+
+    if (menuButton && nav) {
+
+        menuButton.setAttribute("aria-expanded", "false");
+
+
+        menuButton.addEventListener("click", function () {
+
+            const isOpen = nav.classList.toggle("open");
+
+            menuButton.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
+
+        });
+
+
+        nav.querySelectorAll("a").forEach(function (link) {
+
+            link.addEventListener("click", function () {
+
+                nav.classList.remove("open");
+
+                menuButton.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+            });
+
+        });
+
+    }
+
+
+    /* =================================
+       EMAIL CONTACT
+    ================================= */
+
+    if (emailLink && emailText) {
+
+        emailLink.href =
+
+            `mailto:${portfolioEmail}?subject=${encodeURIComponent("Hello from your portfolio")}`;
+
+        emailText.textContent = portfolioEmail;
+
+    }
+
+
+    /* =================================
+       CURRENT YEAR
+    ================================= */
+
+    if (year) {
+
+        year.textContent = new Date().getFullYear();
+
+    }
+
+
+    /* =================================
+       START WEBSITE
+    ================================= */
+
+    renderSkills();
+
+    renderProjects();
+
+
+    console.log("Portfolio loaded successfully!");
+
 });
-
-
-/* =================================
-   EMAIL CONTACT
-================================= */
-
-document.querySelector("#emailLink").href =
-
-    `mailto:${portfolioEmail}?subject=${
-        encodeURIComponent("Hello from your portfolio")
-    }`;
-
-document.querySelector("#emailText").textContent = portfolioEmail;
-
-
-/* =================================
-   CURRENT YEAR
-================================= */
-
-document.querySelector("#year").textContent =
-
-    new Date().getFullYear();
-
-
-/* =================================
-   INITIALIZE WEBSITE
-================================= */
-
-renderProjects();

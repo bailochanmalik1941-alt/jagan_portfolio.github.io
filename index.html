@@ -1,45 +1,63 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Your Name | Developer Portfolio</title>
+    <meta name="description" content="Jagan Kumar Das - Developer and Creative Portfolio">
 
+    <title>Jagan Kumar Das | Developer Portfolio</title>
+
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
 
+    <!-- CSS -->
     <link rel="stylesheet" href="style.css">
+
+    <!-- JavaScript -->
+    <script src="script.js" defer></script>
 </head>
 
 <body>
 
     <!-- HEADER -->
+
     <header class="site-header">
 
         <a href="#home" class="brand">
-            <span class="brand-mark">N</span>
 
-            <span>
-                YOUR NAME
+            <img src="images/logo.png" alt="Jagan Kumar Das Logo" class="brand-logo">
+
+            <span class="brand-text">
+                JAGAN KUMAR DAS
                 <small>DEVELOPER / CREATIVE</small>
             </span>
+
         </a>
 
-        <button class="menu-toggle" aria-label="Toggle navigation">
+        <button class="menu-toggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false">
             ☰
         </button>
 
         <nav class="nav-links">
+
+            <a href="#home">Home</a>
             <a href="#about">About</a>
             <a href="#skills">Skills</a>
             <a href="#projects">Projects</a>
+
             <a href="#contact" class="nav-contact">
                 Let's Talk ↗
             </a>
+
         </nav>
 
     </header>
@@ -65,9 +83,11 @@
                 </h1>
 
                 <p class="hero-description">
+
                     I'm a developer and graphic designer who turns
                     ideas into thoughtful, functional and memorable
                     digital experiences.
+
                 </p>
 
                 <div class="hero-actions">
@@ -83,15 +103,17 @@
                 </div>
 
                 <div class="hero-meta">
+
                     <span>BASED IN INDIA</span>
                     <span>·</span>
                     <span>CODE + DESIGN</span>
+
                 </div>
 
             </div>
 
 
-            <!-- HERO 3D DESIGN -->
+            <!-- HERO DESIGN -->
 
             <div class="hero-art">
 
@@ -99,8 +121,10 @@
                 <div class="art-orbit orbit-b"></div>
 
                 <div class="art-card card-back">
+
                     <span>CREATIVE</span>
                     <b>01</b>
+
                 </div>
 
                 <div class="art-card card-front">
@@ -116,8 +140,10 @@
                     </strong>
 
                     <div class="card-bottom">
+
                         <span>DESIGN / DEVELOP</span>
                         <span>✳</span>
+
                     </div>
 
                 </div>
@@ -131,6 +157,7 @@
                 </div>
 
             </div>
+
 
             <a href="#about" class="scroll-cue">
                 SCROLL TO DISCOVER ↓
@@ -157,11 +184,14 @@
             <div class="about-copy">
 
                 <p class="lead">
+
                     I enjoy creating experiences where clean code
                     meets clear visual thinking.
+
                 </p>
 
                 <p>
+
                     My interests span web development, Python
                     programming and graphic design.
 
@@ -169,10 +199,13 @@
                     solving practical problems and refining
                     the small details that make a product
                     feel complete.
+
                 </p>
 
                 <a href="#contact" class="underlined-link">
+
                     Have a project in mind? Let's connect ↗
+
                 </a>
 
             </div>
@@ -195,14 +228,14 @@
 
             </div>
 
-            <!-- JavaScript automatically creates skills here -->
+            <!-- JavaScript creates skills here -->
 
             <div class="skills-grid" id="skillsGrid"></div>
 
         </section>
 
 
-        <!-- PROJECT SECTION -->
+        <!-- PROJECTS SECTION -->
 
         <section class="projects-section" id="projects">
 
@@ -224,43 +257,53 @@
                     </div>
 
                     <p class="projects-note">
+
                         A selection of experiments and projects.
                         <br>
                         More ideas are always in progress.
+
                     </p>
 
                 </div>
 
 
-                <!-- 3D PROJECT SLIDER -->
+                <!-- PROJECT SLIDER -->
 
                 <div class="slider-shell">
 
                     <button class="slider-arrow prev"
+                        type="button"
                         aria-label="Previous project">
+
                         ←
+
                     </button>
 
                     <div class="project-stage" id="projectStage"></div>
 
                     <button class="slider-arrow next"
+                        type="button"
                         aria-label="Next project">
+
                         →
+
                     </button>
 
                 </div>
 
+
+                <!-- SLIDER FOOTER -->
 
                 <div class="slider-footer">
 
                     <div class="slider-dots" id="sliderDots"></div>
 
                     <span class="slide-counter" id="slideCounter">
-                        01 / 03
+                        01 / 04
                     </span>
 
                     <span class="drag-hint">
-                        DRAG / USE ARROWS TO EXPLORE
+                        SWIPE / USE ARROWS TO EXPLORE
                     </span>
 
                 </div>
@@ -287,14 +330,18 @@
             </h2>
 
             <p class="contact-copy">
+
                 Whether you have a project, an opportunity
                 or just want to say hello, my inbox is open.
+
             </p>
 
             <a class="button button-primary mail-button"
-               id="emailLink"
-               href="#">
+                id="emailLink"
+                href="#">
+
                 Send Me an Email ↗
+
             </a>
 
             <p class="email-hint" id="emailText"></p>
@@ -308,9 +355,16 @@
 
     <footer class="site-footer">
 
-        <a class="brand" href="#home">
-            <span class="brand-mark">N</span>
-            YOUR NAME
+        <a class="brand footer-brand" href="#home">
+
+            <img src="images/logo.png"
+                alt="Jagan Kumar Das Logo"
+                class="brand-logo">
+
+            <span class="brand-text">
+                JAGAN KUMAR DAS
+            </span>
+
         </a>
 
         <span>
@@ -318,12 +372,12 @@
             <span id="year"></span>
         </span>
 
-        <a href="#home">BACK TO TOP ↑</a>
+        <a href="#home">
+            BACK TO TOP ↑
+        </a>
 
     </footer>
 
-
-    <script src="script.js"></script>
-
 </body>
+
 </html>
